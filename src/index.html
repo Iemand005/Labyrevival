@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>RollingBallDemo</title>
+    <meta name="description" content="A game" />
+
+    <!-- WinJS 4.4: only two script files now -->
+    <link rel="stylesheet" href="lib/winjs/css/ui-dark.css" />
+    <script src="lib/winjs/js/base.js"></script>
+    <script src="lib/winjs/js/ui.js"></script>
+
+    <!-- Platform layer (web implementation of App.Platform) -->
+    <script src="platform/platform.js"></script>
+
+    <!-- Labyrinth (shared core) -->
+    <link href="style.css" rel="stylesheet" />
+    <script src="js/vector.js"></script>
+    <script src="js/geometry.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/model.js"></script>
+    <script src="js/renderer_canvas.js"></script>
+    <script src="js/view.js"></script>
+    <script src="js/controller.js"></script>
+    <script src="js/level.js"></script>
+    <script src="js/ball.js"></script>
+    <script src="js/gamestatemanager.js"></script>
+    <script src="js/globaldata.js"></script>
+
+    <!-- initialization / page-specific logic -->
+    <script src="pages-js/default.js"></script>
+
+    <!-- Test hooks: include only in a debug build -->
+</head>
+<body>
+    <div id="pageContainer" style="height: 100%;">
+        <div class="extended-splash">
+            <img src="images/splashscreen.png" alt="" />
+        </div>
+    </div>
+
+    <canvas id="satLevelImage" style="display:none;"></canvas>
+    <canvas id="compositeLevelImage" style="display:none;"></canvas>
+    <canvas id="compositeCache" style="display:none;"></canvas>
+
+    <img src="images/ShadowBall.png" style="display:none;" id="ballimage" alt="" />
+    <img src="images/GlowForWinning.png" style="display:none;" id="winglowimage" alt="" />
+    <img src="images/GlowBall.png" style="display:none;" id="glowball" alt="" />
+    <img src="images/brush.png" style="display:none;" id="brush" alt="" />
+
+    <div id="appBar" data-win-control="WinJS.UI.AppBar"
+         data-win-options="{ placement: 'bottom', closedDisplayMode: 'minimal' }">
+        <button id="ABrestartBtn" data-win-control="WinJS.UI.AppBarCommand"
+                data-win-options="{ label: 'Restart', icon: 'refresh', section: 'primary' }"></button>
+        <button id="ABlevelPickerBtn" data-win-control="WinJS.UI.AppBarCommand"
+                data-win-options="{ label: 'Levels', icon: 'list', section: 'primary' }"></button>
+    </div>
+</body>
+</html>
